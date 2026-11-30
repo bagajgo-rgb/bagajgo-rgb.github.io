@@ -5,35 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BagajGO Samarkand</title>
 <meta name="description" content="Носильщик на вокзале Самарканда: заказ онлайн на узбекском, русском, английском и китайском.">
-<meta name="theme-color" content="#1D4E89">
+<meta name="theme-color" content="#022042">
 <style>
 /* Шрифты только системные: страница должна открываться и у туристов из Китая, без Google Fonts */
 :root{
-  --stone:#F2F5F7;
+  /* Фирменные цвета BagajGO (с логотипа): тёмно-синий + золото */
+  --stone:#F5F3EE;
   --paper:#FFFFFF;
-  --ink:#14213D;
-  --muted:#5B6578;
-  --line:#D5DCE4;
-  --cobalt:#1D4E89;
-  --cobalt-deep:#163B68;
-  --tile:#129AA3;
-  --saffron:#E3A233;
+  --ink:#0E1A2E;
+  --muted:#5A6476;
+  --line:#E1DCCF;
+  --brand:#F2B43C;        /* золото логотипа */
+  --brand-deep:#D9982A;
+  --brand-ink:#0B1B33;    /* текст на золоте */
+  --brand-text:#8C5F00;   /* тёмное золото для текста на белом */
+  --char:#022042;         /* тёмно-синий логотипа */
   --danger:#B42318;
+  --wait-bg:#FF9F1C; --wait-line:#E8820C; --wait-ink:#2A1600;
+  --ok-bg:#1FA855;   --ok-line:#168A44;
   --radius-field:10px;
   --radius-panel:18px;
   --font:system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans",Arial,sans-serif;
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --stone:#0F1724;
-    --paper:#172235;
-    --ink:#EEF2F7;
-    --muted:#A9B4C4;
-    --line:#2C3A52;
-    --cobalt:#5B8FD6;
-    --cobalt-deep:#4677BC;
-    --tile:#2FC0C8;
-    --saffron:#F0B54F;
+    --stone:#071529;
+    --paper:#0F2240;
+    --ink:#F1EEE6;
+    --muted:#A9B3C4;
+    --line:#24395C;
+    --brand-text:#F6C054;
+    --char:#020E1F;
     --danger:#FF8A80;
   }
 }
@@ -59,17 +61,19 @@ header.top{
   padding:14px 0 6px;
 }
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
-.brand img{width:40px;height:40px;border-radius:10px;object-fit:cover}
+.brand img{width:46px;height:46px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--brand)}
 .brand b{font-size:21px;font-weight:800;letter-spacing:-.01em}
 .brand span{display:block;font-size:13px;color:var(--muted);font-weight:500;letter-spacing:0}
 
-.langs{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.langs{display:flex;gap:4px;flex-wrap:nowrap;justify-content:flex-end}
+.langs button{white-space:nowrap}
+@media (max-width:420px){.langs button{padding:6px 7px;font-size:13px}.brand b{font-size:19px}.brand img{width:40px;height:40px}}
 .langs button{
   font:inherit;font-size:14px;font-weight:600;
   border:1px solid var(--line);background:var(--paper);color:var(--ink);
   padding:6px 10px;border-radius:999px;cursor:pointer;min-height:36px;
 }
-.langs button[aria-pressed="true"]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.langs button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
 
 .hero{padding:18px 0 8px}
 .hero h1{
@@ -82,7 +86,7 @@ header.top{
   background:var(--paper);border:1px solid var(--line);border-radius:999px;
   padding:6px 14px;font-size:15px;
 }
-.price-chip strong{color:var(--cobalt);font-size:17px}
+.price-chip strong{color:var(--brand-text);font-size:17px}
 
 form{margin:18px 0 0}
 .panel{
@@ -93,7 +97,7 @@ form{margin:18px 0 0}
 .step-num{
   flex:none;width:28px;height:28px;border-radius:50%;
   display:grid;place-items:center;font-size:14px;font-weight:800;
-  background:var(--tile);color:#fff;
+  background:var(--char);color:var(--brand);
 }
 
 .dir{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -105,9 +109,9 @@ form{margin:18px 0 0}
 .dir input{position:absolute;opacity:0;pointer-events:none}
 .dir .t{display:block;font-weight:750;font-size:16px;line-height:1.2}
 .dir .d{display:block;font-size:13.5px;color:var(--muted);margin-top:4px;line-height:1.3}
-.dir input:checked + span .t{color:var(--cobalt)}
-.dir label:has(input:checked){border-color:var(--cobalt);background:var(--paper)}
-.dir label:has(input:focus-visible){outline:3px solid var(--saffron);outline-offset:2px}
+.dir input:checked + span .t{color:var(--brand-text)}
+.dir label:has(input:checked){border-color:var(--brand);background:var(--paper)}
+.dir label:has(input:focus-visible){outline:3px solid var(--brand-deep);outline-offset:2px}
 
 .field{margin-top:12px}
 .field:first-child{margin-top:0}
@@ -122,7 +126,7 @@ form{margin:18px 0 0}
 }
 .field textarea{min-height:76px;resize:vertical}
 .field input::placeholder,.field textarea::placeholder{color:var(--muted);opacity:.55;font-style:italic}
-.field input:focus,.field textarea:focus{outline:none;border-color:var(--cobalt);background:var(--paper)}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--brand-deep);background:var(--paper)}
 .hint{display:block;font-size:13px;color:var(--muted);margin-top:5px}
 .err{display:none;font-size:13.5px;color:var(--danger);margin-top:5px;font-weight:600}
 .field.invalid input,.field.invalid textarea{border-color:var(--danger)}
@@ -152,10 +156,10 @@ form{margin:18px 0 0}
 .total i{display:block;font-style:normal;font-size:13px;color:var(--muted)}
 .btn{
   margin-left:auto;font:inherit;font-weight:750;font-size:17px;
-  background:var(--cobalt);color:#fff;border:0;border-radius:14px;
+  background:var(--brand);color:var(--brand-ink);border:0;border-radius:14px;
   padding:14px 18px;min-height:52px;cursor:pointer;
 }
-.btn:hover{background:var(--cobalt-deep)}
+.btn:hover{background:var(--brand-deep)}
 .btn[disabled]{opacity:.6;cursor:progress}
 .form-error{display:none;color:var(--danger);font-weight:600;font-size:15px;margin:4px 0 12px}
 .form-error.show{display:block}
@@ -179,28 +183,37 @@ form{margin:18px 0 0}
   border-radius:var(--radius-panel);overflow:hidden;
 }
 .ticket .tiles{height:14px}
-.ticket .num{font-size:44px;font-weight:800;letter-spacing:.02em;padding:14px 18px 4px;color:var(--cobalt)}
+.ticket .num{font-size:44px;font-weight:800;letter-spacing:.02em;padding:14px 18px 4px;color:var(--ink)}
 .ticket dl{margin:0;padding:6px 18px 16px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:15px}
 .ticket dt{color:var(--muted)}
 .ticket dd{margin:0;font-weight:600}
 .test-note{display:none;background:#FFF4D6;color:#5C4300;border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:12px}
 .test-note.show{display:block}
-.status{display:flex;gap:12px;align-items:flex-start;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0 4px}
-.status.found{border-color:var(--tile)}
-.status .dot{flex:none;width:12px;height:12px;border-radius:50%;margin-top:6px;background:var(--saffron)}
-.status.found .dot{background:var(--tile)}
+.status{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0 4px;background:var(--paper)}
+.status.searching,.status.paused{background:var(--wait-bg);border-color:var(--wait-line);color:var(--wait-ink)}
+.status.searching p,.status.paused p{color:var(--wait-ink);opacity:.85}
+.status.found{background:var(--ok-bg);border-color:var(--ok-line);color:#fff}
+.status.found p{color:#fff;opacity:.95}
+.status .dot{flex:none;width:12px;height:12px;border-radius:50%;margin-top:6px;background:#fff}
 .status b{display:block;font-size:18px;line-height:1.25}
-.status p{margin:4px 0 0;font-size:15px;color:var(--muted)}
-.status .link-btn{padding:6px 0 0}
+.status p{margin:4px 0 0;font-size:15px}
+.status .link-btn{padding:6px 0 0;color:inherit}
+@media (prefers-reduced-motion:no-preference){
+  .status.searching .dot{animation:pulse 1.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
+  .status.found{animation:glow 1.8s ease-in-out infinite}
+  @keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(31,168,85,.6)}50%{box-shadow:0 0 0 9px rgba(31,168,85,0)}}
+}
+.link-btn{padding:6px 0 0}
 @media (prefers-reduced-motion:no-preference){
   .status.searching .dot{animation:pulse 1.4s ease-in-out infinite}
   @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
 }
-.link-btn{font:inherit;font-weight:700;color:var(--cobalt);background:none;border:0;padding:8px 0;cursor:pointer;text-decoration:underline}
+.link-btn{font:inherit;font-weight:700;color:var(--ink);background:none;border:0;padding:8px 0;cursor:pointer;text-decoration:underline}
 
 footer{padding:24px 0 40px;font-size:13px;color:var(--muted)}
 
-:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+:focus-visible{outline:3px solid var(--brand-deep);outline-offset:2px}
 @media (prefers-reduced-motion:no-preference){
   .done.show .ticket{animation:pop .35s ease-out}
   @keyframes pop{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
@@ -216,11 +229,11 @@ footer{padding:24px 0 40px;font-size:13px;color:var(--muted)}
 <svg class="tiles" aria-hidden="true" focusable="false">
   <defs>
     <pattern id="girih" width="34" height="34" patternUnits="userSpaceOnUse">
-      <rect width="34" height="34" fill="#1D4E89"/>
+      <rect width="34" height="34" fill="#022042"/>
       <g transform="translate(17 17)">
-        <rect x="-8" y="-8" width="16" height="16" fill="#129AA3"/>
-        <rect x="-8" y="-8" width="16" height="16" fill="#129AA3" transform="rotate(45)"/>
-        <circle r="3.4" fill="#E3A233"/>
+        <rect x="-8" y="-8" width="16" height="16" fill="#F2B43C"/>
+        <rect x="-8" y="-8" width="16" height="16" fill="#F2B43C" transform="rotate(45)"/>
+        <circle r="3.4" fill="#022042"/>
       </g>
       <circle cx="0" cy="0" r="2.4" fill="#FFFFFF"/>
       <circle cx="34" cy="0" r="2.4" fill="#FFFFFF"/>
@@ -234,8 +247,8 @@ footer{padding:24px 0 40px;font-size:13px;color:var(--muted)}
 <div class="wrap">
   <header class="top">
     <a class="brand" href="./">
-      <!-- Положите файл logo.png рядом с этой страницей, и логотип появится здесь -->
-      <img src="logo.png" alt="" onerror="this.remove()">
+      <!-- Логотип встроен прямо в страницу, отдельный файл не нужен -->
+      <img src="data:image/jpeg;base64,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" alt="BagajGO">
       <div><b>BagajGO</b><span>Samarkand</span></div>
     </a>
     <div class="langs" role="group" aria-label="Language">
@@ -312,7 +325,7 @@ footer{padding:24px 0 40px;font-size:13px;color:var(--muted)}
             <label for="name" data-i="name"></label>
             <input id="name" name="name" autocomplete="name">
           </div>
-          <div class="field" id="phoneField" data-req>
+          <div class="field" id="phoneField">
             <label for="phone" data-i="phone"></label>
             <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 90 123 45 67">
             <span class="hint" data-i="phoneHint"></span>
@@ -399,7 +412,7 @@ const T = {
   uz:{
     eg:"Masalan:", fixErr:"Qizil bilan belgilangan maydonlarni to'ldiring",
     h1:"Samarqand vokzalida yukingizni olib boramiz",
-    lead:"Perrondan ko'chagacha va ko'chadan poyezdgacha. To'lov joyida, hammolga.",
+    lead:"Perrondan ko'chagacha va ko'chadan poyezdgacha. To'lov joyida, xodimimizga.",
     from:"Birinchi sumka",
     s1:"Qayerga olib boramiz?",
     arrive:"Poyezddan kutib olish", arriveD:"Samarqandga kelyapsiz",
@@ -408,26 +421,26 @@ const T = {
     timeArrive:"Kelish vaqti", timeDepart:"Jo'nash vaqti",
     s3:"Nechta sumka?",
     s4:"Siz bilan qanday bog'lanamiz",
-    name:"Ismingiz", phone:"Telefon yoki WhatsApp",
+    name:"Ismingiz", phone:"Telefon yoki WhatsApp (ixtiyoriy)",
     phoneHint:"Mamlakat kodi bilan, masalan +998 90 123 45 67",
     comment:"Izoh (ixtiyoriy)",
-    total:"Jami", submit:"Hammol buyurtma qilish", sending:"Yuborilmoqda…",
+    total:"Jami", submit:"Buyurtma berish", sending:"Yuborilmoqda…",
     req:"Bu maydonni to'ldiring", phoneBad:"Raqamni mamlakat kodi bilan kiriting",
     netErr:"Buyurtma yuborilmadi: server bilan aloqa yo'q. Qayta urinib ko'ring yoki WhatsApp orqali yozing.",
     alt:"Messenjerda qulayroqmi?", wechat:"WeChat ID",
     doneTitle:"Buyurtma yuborildi",
-    doneText:"Bu raqamni formali BagajGO hammoliga ko'rsating.",
-    stSearching:"Bo'sh hammol qidirilmoqda…",
-    stFound:(n)=>`Sizning hammolingiz: ${n}`,
+    doneText:"Bu raqamni formali BagajGO xodimiga ko'rsating.",
+    stSearching:"Bo'sh xodim qidirilmoqda…",
+    stFound:(n)=>`Sizga ${n} ismli xodimimiz xizmat ko'rsatadi`,
     stFoundD:"U vagoningiz oldida kutib turadi. Unga buyurtma raqamini ko'rsating.",
     stFoundDep:"U sizni vokzal oldidagi maydonda, shahar tomonida kutib oladi. Unga buyurtma raqamini ko'rsating.",
-    stPaused:"Hammol hali tasdiqlamadi. Qabul qilishi bilan sizga qo'ng'iroq qiladi.",
-    stWait:"Hammol buyurtmani qabul qilishi bilan uning ismi shu yerda paydo bo'ladi.",
+    stPaused:"Xodimimiz hali buyurtmani tasdiqlamadi. Holatni birozdan keyin tekshiring.",
+    stWait:"Xodimimiz buyurtmani qabul qilishi bilan uning ismi shu yerda paydo bo'ladi.",
     stCheck:"Qayta tekshirish",
     again:"Yangi buyurtma",
     lDir:"Yo'nalish", lTrain:"Poyezd", lCar:"Vagon", lWhen:"Sana va vaqt", lBags:"Sumkalar", lSum:"Narx",
     calc:(n)=> n>1 ? `20 000 + 10 000 × ${n-1}` : "",
-    wa:"Assalomu alaykum! BagajGO hammolini buyurtma qilmoqchiman.",
+    wa:"Assalomu alaykum! BagajGO xizmatiga buyurtma bermoqchiman.",
     footer:"BagajGO Samarkand, Samarqand temir yo'l vokzali",
     cur:"so'm"
   },
@@ -443,7 +456,7 @@ const T = {
     timeArrive:"Время прибытия", timeDepart:"Время отправления",
     s3:"Сколько сумок?",
     s4:"Как с вами связаться",
-    name:"Имя", phone:"Телефон или WhatsApp",
+    name:"Имя", phone:"Телефон или WhatsApp (необязательно)",
     phoneHint:"С кодом страны, например +998 90 123 45 67",
     comment:"Комментарий (необязательно)",
     total:"Итого", submit:"Заказать носильщика", sending:"Отправляем…",
@@ -456,7 +469,7 @@ const T = {
     stFound:(n)=>`Ваш носильщик: ${n}`,
     stFoundD:"Он будет ждать у вашего вагона. Покажите ему номер заказа.",
     stFoundDep:"Он встретит вас на привокзальной площади со стороны города. Покажите ему номер заказа.",
-    stPaused:"Носильщик ещё не подтвердил заявку. Он позвонит вам, как только примет её.",
+    stPaused:"Носильщик ещё не подтвердил заявку. Проверьте статус чуть позже.",
     stWait:"Как только носильщик примет заявку, его имя появится здесь.",
     stCheck:"Проверить ещё раз",
     again:"Новая заявка",
@@ -478,7 +491,7 @@ const T = {
     timeArrive:"Arrival time", timeDepart:"Departure time",
     s3:"How many bags?",
     s4:"How to reach you",
-    name:"Name", phone:"Phone or WhatsApp",
+    name:"Name", phone:"Phone or WhatsApp (optional)",
     phoneHint:"With country code, e.g. +998 90 123 45 67",
     comment:"Note (optional)",
     total:"Total", submit:"Book a porter", sending:"Sending…",
@@ -491,7 +504,7 @@ const T = {
     stFound:(n)=>`Your porter: ${n}`,
     stFoundD:"They'll wait at your carriage. Show them your order number.",
     stFoundDep:"They'll meet you on the station square, on the city side. Show them your order number.",
-    stPaused:"No porter has confirmed yet. One will call you as soon as they accept.",
+    stPaused:"No porter has confirmed yet. Please check the status again shortly.",
     stWait:"As soon as a porter accepts your order, their name will appear here.",
     stCheck:"Check again",
     again:"New order",
@@ -513,7 +526,7 @@ const T = {
     timeArrive:"到达时间", timeDepart:"发车时间",
     s3:"几件行李？",
     s4:"联系方式",
-    name:"姓名", phone:"电话或 WhatsApp",
+    name:"姓名", phone:"电话或 WhatsApp（可选）",
     phoneHint:"请包含国家代码，例如 +86 138 0000 0000",
     comment:"备注（可选）",
     total:"合计", submit:"预约搬运工", sending:"正在发送…",
@@ -526,7 +539,7 @@ const T = {
     stFound:(n)=>`您的搬运工：${n}`,
     stFoundD:"他会在您的车厢门口等候。请向他出示订单号。",
     stFoundDep:"他会在火车站前广场（城市一侧）等您。请向他出示订单号。",
-    stPaused:"暂时还没有搬运工确认。确认后会立即给您打电话。",
+    stPaused:"暂时还没有搬运工确认，请稍后再查看状态。",
     stWait:"搬运工接单后，他的名字会显示在这里。",
     stCheck:"再次查看",
     again:"新订单",
@@ -633,8 +646,7 @@ function validate(){
   });
   const ph = $("#phone").value.trim();
   const digits = ph.replace(/\D/g,"");
-  if (!ph){ setInvalid($("#phoneField"), T[lang].req); ok=false; }
-  else if (digits.length < 9 || digits.length > 15){ setInvalid($("#phoneField"), T[lang].phoneBad); ok=false; }
+  if (ph && (digits.length < 9 || digits.length > 15)){ setInvalid($("#phoneField"), T[lang].phoneBad); ok=false; }
   if (!ok){
     const fe=$("#formError"); fe.textContent=T[lang].fixErr; fe.classList.add("show");
     const first=document.querySelector(".field.invalid input");
@@ -768,7 +780,7 @@ async function sendOrder(){
     bags,
     price: price(),
     name: $("#name").value.trim(),
-    phone: $("#phone").value.trim(),
+    phone: $("#phone").value.trim() || "—",
     comment: $("#comment").value.trim(),
     created_at: new Date().toISOString()
   };
