@@ -321,9 +321,10 @@ footer{padding:24px 0 40px;font-size:13px;color:var(--muted)}
 
         <div class="panel">
           <h2 class="step-title"><span class="step-num">4</span><span data-i="s4"></span></h2>
-          <div class="field">
+          <div class="field" data-req>
             <label for="name" data-i="name"></label>
             <input id="name" name="name" autocomplete="name">
+            <span class="err" data-i="req"></span>
           </div>
           <div class="field" id="phoneField">
             <label for="phone" data-i="phone"></label>
@@ -639,7 +640,7 @@ function setInvalid(field, msg){
 function validate(){
   let ok = true;
   document.querySelectorAll(".field").forEach(f=>f.classList.remove("invalid"));
-  const need = [["#train"],["#date"]];
+  const need = [["#train"],["#date"],["#name"]];
   if (direction()==="arrive") need.push(["#carriage"]);
   need.forEach(([sel])=>{
     const i=$(sel); if(!i.value.trim()){ setInvalid(i.closest(".field"), T[lang].req); ok=false; }
