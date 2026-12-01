@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BagajGO Samarkand</title>
-<meta name="description" content="Носильщик на вокзале Самарканда: заказ онлайн на узбекском, русском, английском и китайском.">
+<meta name="description" content="BagajGO Samarkand — услуги носильщика на железнодорожном вокзале Самарканда. Онлайн-заказ на узбекском, русском, английском и китайском языках.">
 <meta name="theme-color" content="#022042">
 <style>
 /* Шрифты только системные: страница должна открываться и у туристов из Китая, без Google Fonts */
@@ -117,16 +117,19 @@ form{margin:18px 0 0}
 .field:first-child{margin-top:0}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:start}
 .row .field{margin-top:0;min-width:0}
+.row-when{grid-template-columns:minmax(0,1fr)}
+.row-when .field + .field{margin-top:0}
 .field input{min-width:0;-webkit-appearance:none;appearance:none}
 .field label{display:block;font-size:14.5px;font-weight:650;margin-bottom:6px}
-.field input,.field textarea{
+.field input,.field textarea,.field select{
   width:100%;font:inherit;font-size:17px;color:var(--ink);
   background:var(--stone);border:1.5px solid var(--line);border-radius:var(--radius-field);
   padding:12px 12px;min-height:48px;
 }
 .field textarea{min-height:76px;resize:vertical}
 .field input::placeholder,.field textarea::placeholder{color:var(--muted);opacity:.55;font-style:italic}
-.field input:focus,.field textarea:focus{outline:none;border-color:var(--brand-deep);background:var(--paper)}
+.field select{-webkit-appearance:none;appearance:none;padding-right:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235A6476' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;min-width:0;width:100%}
+.field select:focus,.field input:focus,.field textarea:focus{outline:none;border-color:var(--brand-deep);background:var(--paper)}
 .hint{display:block;font-size:13px;color:var(--muted);margin-top:5px}
 .err{display:none;font-size:13.5px;color:var(--danger);margin-top:5px;font-weight:600}
 .field.invalid input,.field.invalid textarea{border-color:var(--danger)}
@@ -296,10 +299,10 @@ footer{padding:24px 0 40px;font-size:13px;color:var(--muted)}
               <span class="err" data-i="req"></span>
             </div>
           </div>
-          <div class="row" style="margin-top:12px">
+          <div class="row row-when" style="margin-top:12px">
             <div class="field" data-req>
               <label for="date" data-i="date"></label>
-              <input id="date" name="date" type="date">
+              <select id="date" name="date"></select>
               <span class="err" data-i="req"></span>
             </div>
             <div class="field">
@@ -411,143 +414,143 @@ const CONFIG = {
 
 const T = {
   uz:{
-    eg:"Masalan:", fixErr:"Qizil bilan belgilangan maydonlarni to'ldiring",
-    h1:"Samarqand vokzalida yukingizni olib boramiz",
-    lead:"Perrondan ko'chagacha va ko'chadan poyezdgacha. To'lov joyida, xodimimizga.",
-    from:"Birinchi sumka",
-    s1:"Qayerga olib boramiz?",
-    arrive:"Poyezddan kutib olish", arriveD:"Samarqandga kelyapsiz",
-    depart:"Poyezdga kuzatish", departD:"Samarqanddan ketyapsiz",
-    s2:"Poyezd", train:"Poyezd raqami", carriage:"Vagon raqami", date:"Sana",
+    eg:"Masalan:", fixErr:"Qizil bilan belgilangan majburiy maydonlarni to'ldiring",
+    h1:"Samarqand temir yo'l vokzalida bagaj xizmati",
+    lead:"Bagaj platformadan vokzal chiqishigacha hamda kirishdan vagongacha olib boriladi. To'lov joyida amalga oshiriladi.",
+    from:"Birinchi bagaj o'rni",
+    s1:"Xizmat turini tanlang",
+    arrive:"Poyezddan kutib olish", arriveD:"Samarqandga kelish",
+    depart:"Poyezdga kuzatib qo'yish", departD:"Samarqanddan jo'nash",
+    s2:"Poyezd ma'lumotlari", train:"Poyezd raqami", carriage:"Vagon raqami", date:"Sana",
     timeArrive:"Kelish vaqti", timeDepart:"Jo'nash vaqti",
-    s3:"Nechta sumka?",
-    s4:"Siz bilan qanday bog'lanamiz",
+    s3:"Bagaj o'rinlari soni",
+    s4:"Aloqa ma'lumotlari",
     name:"Ismingiz", phone:"Telefon yoki WhatsApp (ixtiyoriy)",
-    phoneHint:"Mamlakat kodi bilan, masalan +998 90 123 45 67",
+    phoneHint:"Xalqaro formatda, masalan +998 90 123 45 67",
     comment:"Izoh (ixtiyoriy)",
-    total:"Jami", submit:"Buyurtma berish", sending:"Yuborilmoqda…",
-    req:"Bu maydonni to'ldiring", phoneBad:"Raqamni mamlakat kodi bilan kiriting",
-    netErr:"Buyurtma yuborilmadi: server bilan aloqa yo'q. Qayta urinib ko'ring yoki WhatsApp orqali yozing.",
-    alt:"Messenjerda qulayroqmi?", wechat:"WeChat ID",
-    doneTitle:"Buyurtma yuborildi",
-    doneText:"Bu raqamni formali BagajGO xodimiga ko'rsating.",
-    stSearching:"Bo'sh xodim qidirilmoqda…",
+    total:"Jami to'lov", submit:"Buyurtmani rasmiylashtirish", sending:"Yuborilmoqda…",
+    req:"Majburiy maydon", phoneBad:"Raqamni xalqaro formatda kiriting",
+    netErr:"Buyurtmani yuborib bo'lmadi. Internet aloqasini tekshirib, qayta urinib ko'ring yoki WhatsApp orqali murojaat qiling.",
+    alt:"Buyurtmani messenjer orqali ham berish mumkin", wechat:"WeChat ID",
+    doneTitle:"Buyurtma qabul qilindi",
+    doneText:"Buyurtma raqamini BagajGO formasidagi xodimga ko'rsating.",
+    stSearching:"Buyurtma tasdiqlanishi kutilmoqda…",
     stFound:(n)=>`Sizga ${n} ismli xodimimiz xizmat ko'rsatadi`,
-    stFoundD:"U vagoningiz oldida kutib turadi. Unga buyurtma raqamini ko'rsating.",
-    stFoundDep:"U sizni vokzal oldidagi maydonda, shahar tomonida kutib oladi. Unga buyurtma raqamini ko'rsating.",
-    stPaused:"Xodimimiz hali buyurtmani tasdiqlamadi. Holatni birozdan keyin tekshiring.",
-    stWait:"Xodimimiz buyurtmani qabul qilishi bilan uning ismi shu yerda paydo bo'ladi.",
-    stCheck:"Qayta tekshirish",
-    again:"Yangi buyurtma",
-    lDir:"Yo'nalish", lTrain:"Poyezd", lCar:"Vagon", lWhen:"Sana va vaqt", lBags:"Sumkalar", lSum:"Narx",
+    stFoundD:"Xodimimiz sizni vagon yonida kutib oladi. Iltimos, unga buyurtma raqamini ko'rsating.",
+    stFoundDep:"Xodimimiz sizni vokzal oldidagi maydonda, shahar tomonida kutib oladi. Iltimos, unga buyurtma raqamini ko'rsating.",
+    stPaused:"Buyurtma hali tasdiqlanmadi. Iltimos, holatni keyinroq tekshiring.",
+    stWait:"Tasdiqlangandan so'ng sizga xizmat ko'rsatadigan xodimning ismi shu yerda ko'rsatiladi.",
+    stCheck:"Holatni tekshirish",
+    again:"Yangi buyurtma berish",
+    lDir:"Xizmat", lTrain:"Poyezd", lCar:"Vagon", lWhen:"Sana va vaqt", lBags:"Bagaj o'rinlari", lSum:"Narxi",
     calc:(n)=> n>1 ? `20 000 + 10 000 × ${n-1}` : "",
-    wa:"Assalomu alaykum! BagajGO xizmatiga buyurtma bermoqchiman.",
-    footer:"BagajGO Samarkand, Samarqand temir yo'l vokzali",
+    wa:"Assalomu alaykum! BagajGO bagaj xizmatiga buyurtma bermoqchiman.",
+    footer:"BagajGO Samarkand — bagaj xizmati, Samarqand temir yo'l vokzali",
     cur:"so'm"
   },
   ru:{
-    eg:"Например:", fixErr:"Заполните поля, выделенные красным",
-    h1:"Донесём ваш багаж на вокзале Самарканда",
-    lead:"С перрона до улицы и с улицы до поезда. Оплата на месте, носильщику.",
-    from:"Первая сумка",
-    s1:"Куда нести?",
-    arrive:"Встретить с поезда", arriveD:"Вы приезжаете в Самарканд",
-    depart:"Проводить на поезд", departD:"Вы уезжаете из Самарканда",
-    s2:"Поезд", train:"Номер поезда", carriage:"Номер вагона", date:"Дата",
+    eg:"Например:", fixErr:"Заполните обязательные поля, отмеченные красным",
+    h1:"Услуги носильщика на железнодорожном вокзале Самарканда",
+    lead:"Доставка багажа с платформы до выхода из вокзала и от входа до вагона. Оплата производится на месте.",
+    from:"Первое место багажа",
+    s1:"Выберите услугу",
+    arrive:"Встреча с поезда", arriveD:"Прибытие в Самарканд",
+    depart:"Проводы на поезд", departD:"Отправление из Самарканда",
+    s2:"Сведения о поезде", train:"Номер поезда", carriage:"Номер вагона", date:"Дата",
     timeArrive:"Время прибытия", timeDepart:"Время отправления",
-    s3:"Сколько сумок?",
-    s4:"Как с вами связаться",
+    s3:"Количество мест багажа",
+    s4:"Контактные данные",
     name:"Имя", phone:"Телефон или WhatsApp (необязательно)",
-    phoneHint:"С кодом страны, например +998 90 123 45 67",
+    phoneHint:"В международном формате, например +998 90 123 45 67",
     comment:"Комментарий (необязательно)",
-    total:"Итого", submit:"Заказать носильщика", sending:"Отправляем…",
-    req:"Заполните это поле", phoneBad:"Введите номер с кодом страны",
-    netErr:"Заявка не отправилась: нет связи с сервером. Попробуйте ещё раз или напишите нам в WhatsApp.",
-    alt:"Удобнее в мессенджере?", wechat:"WeChat ID",
-    doneTitle:"Заявка отправлена",
-    doneText:"Покажите этот номер носильщику BagajGO в форме.",
-    stSearching:"Ищем свободного носильщика…",
-    stFound:(n)=>`Ваш носильщик: ${n}`,
-    stFoundD:"Он будет ждать у вашего вагона. Покажите ему номер заказа.",
-    stFoundDep:"Он встретит вас на привокзальной площади со стороны города. Покажите ему номер заказа.",
-    stPaused:"Носильщик ещё не подтвердил заявку. Проверьте статус чуть позже.",
-    stWait:"Как только носильщик примет заявку, его имя появится здесь.",
-    stCheck:"Проверить ещё раз",
-    again:"Новая заявка",
-    lDir:"Направление", lTrain:"Поезд", lCar:"Вагон", lWhen:"Дата и время", lBags:"Сумки", lSum:"Цена",
+    total:"Итого к оплате", submit:"Оформить заказ", sending:"Отправка…",
+    req:"Обязательное поле", phoneBad:"Укажите номер в международном формате",
+    netErr:"Не удалось отправить заказ. Проверьте подключение к интернету и повторите попытку или свяжитесь с нами через WhatsApp.",
+    alt:"Заказ также можно оформить через мессенджер", wechat:"WeChat ID",
+    doneTitle:"Заказ принят",
+    doneText:"Предъявите номер заказа сотруднику BagajGO в фирменной форме.",
+    stSearching:"Ожидается подтверждение заказа…",
+    stFound:(n)=>`Вас обслужит сотрудник ${n}`,
+    stFoundD:"Сотрудник будет ожидать вас у вагона. Пожалуйста, предъявите ему номер заказа.",
+    stFoundDep:"Сотрудник встретит вас на привокзальной площади со стороны города. Пожалуйста, предъявите ему номер заказа.",
+    stPaused:"Заказ пока не подтверждён. Пожалуйста, проверьте статус позднее.",
+    stWait:"После подтверждения здесь появится имя сотрудника, который вас обслужит.",
+    stCheck:"Проверить статус",
+    again:"Оформить новый заказ",
+    lDir:"Услуга", lTrain:"Поезд", lCar:"Вагон", lWhen:"Дата и время", lBags:"Мест багажа", lSum:"Стоимость",
     calc:(n)=> n>1 ? `20 000 + 10 000 × ${n-1}` : "",
-    wa:"Здравствуйте! Хочу заказать носильщика BagajGO.",
-    footer:"BagajGO Samarkand, железнодорожный вокзал Самарканда",
+    wa:"Здравствуйте! Хочу оформить заказ на услугу носильщика BagajGO.",
+    footer:"BagajGO Samarkand — услуги носильщика, железнодорожный вокзал Самарканда",
     cur:"сум"
   },
   en:{
-    eg:"e.g.", fixErr:"Fill in the fields marked in red",
-    h1:"We carry your luggage at Samarkand station",
-    lead:"From the platform to the street, and from the street to your train. Pay the porter on the spot.",
-    from:"First bag",
-    s1:"Where to?",
-    arrive:"Meet me off the train", arriveD:"You arrive in Samarkand",
-    depart:"Take me to my train", departD:"You leave Samarkand",
-    s2:"Train", train:"Train number", carriage:"Carriage number", date:"Date",
+    eg:"e.g.", fixErr:"Please complete the required fields marked in red",
+    h1:"Porter service at Samarkand railway station",
+    lead:"Luggage assistance from the platform to the station exit and from the entrance to your carriage. Payment is made on site.",
+    from:"First item of luggage",
+    s1:"Select a service",
+    arrive:"Arrival assistance", arriveD:"Arriving in Samarkand",
+    depart:"Departure assistance", departD:"Departing from Samarkand",
+    s2:"Train details", train:"Train number", carriage:"Carriage number", date:"Date",
     timeArrive:"Arrival time", timeDepart:"Departure time",
-    s3:"How many bags?",
-    s4:"How to reach you",
+    s3:"Number of luggage items",
+    s4:"Contact details",
     name:"Name", phone:"Phone or WhatsApp (optional)",
-    phoneHint:"With country code, e.g. +998 90 123 45 67",
-    comment:"Note (optional)",
-    total:"Total", submit:"Book a porter", sending:"Sending…",
-    req:"Fill in this field", phoneBad:"Enter the number with the country code",
-    netErr:"Your order didn't go through: no connection to the server. Try again or message us on WhatsApp.",
-    alt:"Prefer a messenger?", wechat:"WeChat ID",
-    doneTitle:"Order sent",
-    doneText:"Show this number to a BagajGO porter in uniform.",
-    stSearching:"Finding a free porter…",
-    stFound:(n)=>`Your porter: ${n}`,
-    stFoundD:"They'll wait at your carriage. Show them your order number.",
-    stFoundDep:"They'll meet you on the station square, on the city side. Show them your order number.",
-    stPaused:"No porter has confirmed yet. Please check the status again shortly.",
-    stWait:"As soon as a porter accepts your order, their name will appear here.",
-    stCheck:"Check again",
-    again:"New order",
-    lDir:"Service", lTrain:"Train", lCar:"Carriage", lWhen:"Date and time", lBags:"Bags", lSum:"Price",
+    phoneHint:"International format, e.g. +998 90 123 45 67",
+    comment:"Comments (optional)",
+    total:"Total", submit:"Place order", sending:"Sending…",
+    req:"This field is required", phoneBad:"Please enter the number in international format",
+    netErr:"The order could not be sent. Please check your internet connection and try again, or contact us via WhatsApp.",
+    alt:"Orders can also be placed via messenger", wechat:"WeChat ID",
+    doneTitle:"Order received",
+    doneText:"Please present your order number to a uniformed BagajGO porter.",
+    stSearching:"Awaiting confirmation…",
+    stFound:(n)=>`You will be assisted by ${n}`,
+    stFoundD:"The porter will meet you at your carriage. Please present your order number.",
+    stFoundDep:"The porter will meet you on the station square, city side. Please present your order number.",
+    stPaused:"Your order has not been confirmed yet. Please check the status again later.",
+    stWait:"Once confirmed, the name of the porter assigned to you will appear here.",
+    stCheck:"Check status",
+    again:"Place a new order",
+    lDir:"Service", lTrain:"Train", lCar:"Carriage", lWhen:"Date and time", lBags:"Luggage items", lSum:"Price",
     calc:(n)=> n>1 ? `20,000 + 10,000 × ${n-1}` : "",
-    wa:"Hello! I'd like to book a BagajGO porter.",
-    footer:"BagajGO Samarkand, Samarkand railway station",
+    wa:"Hello! I would like to book the BagajGO porter service.",
+    footer:"BagajGO Samarkand — porter service, Samarkand railway station",
     cur:"UZS"
   },
   zh:{
-    eg:"例如：", fixErr:"请填写红色标记的字段",
-    h1:"在撒马尔罕火车站为您搬运行李",
-    lead:"从站台到出口，或从出口到您的列车。现场付款给搬运工。",
+    eg:"例如：", fixErr:"请填写红色标记的必填项",
+    h1:"撒马尔罕火车站行李搬运服务",
+    lead:"提供从站台至车站出口、从车站入口至车厢的行李搬运服务。费用现场支付。",
     from:"第一件行李",
-    s1:"搬运方向",
-    arrive:"下车接站", arriveD:"您抵达撒马尔罕",
-    depart:"送站上车", departD:"您离开撒马尔罕",
+    s1:"请选择服务",
+    arrive:"到站接车", arriveD:"抵达撒马尔罕",
+    depart:"离站送车", departD:"离开撒马尔罕",
     s2:"列车信息", train:"车次", carriage:"车厢号", date:"日期",
     timeArrive:"到达时间", timeDepart:"发车时间",
-    s3:"几件行李？",
+    s3:"行李件数",
     s4:"联系方式",
     name:"姓名", phone:"电话或 WhatsApp（可选）",
-    phoneHint:"请包含国家代码，例如 +86 138 0000 0000",
+    phoneHint:"请使用国际格式，例如 +86 138 0000 0000",
     comment:"备注（可选）",
-    total:"合计", submit:"预约搬运工", sending:"正在发送…",
-    req:"请填写此项", phoneBad:"请输入带国家代码的号码",
-    netErr:"订单未发送：无法连接服务器。请重试或通过 WhatsApp 联系我们。",
-    alt:"更习惯用聊天软件？", wechat:"微信号",
-    doneTitle:"订单已发送",
-    doneText:"请向身穿制服的 BagajGO 搬运工出示此号码。",
-    stSearching:"正在为您寻找搬运工…",
-    stFound:(n)=>`您的搬运工：${n}`,
-    stFoundD:"他会在您的车厢门口等候。请向他出示订单号。",
-    stFoundDep:"他会在火车站前广场（城市一侧）等您。请向他出示订单号。",
-    stPaused:"暂时还没有搬运工确认，请稍后再查看状态。",
-    stWait:"搬运工接单后，他的名字会显示在这里。",
-    stCheck:"再次查看",
-    again:"新订单",
-    lDir:"服务", lTrain:"车次", lCar:"车厢", lWhen:"日期和时间", lBags:"行李", lSum:"价格",
+    total:"合计", submit:"提交订单", sending:"正在提交…",
+    req:"此项为必填", phoneBad:"请输入国际格式的号码",
+    netErr:"订单提交失败。请检查网络连接后重试，或通过 WhatsApp 联系我们。",
+    alt:"也可以通过聊天软件下单", wechat:"微信号",
+    doneTitle:"订单已受理",
+    doneText:"请向身穿 BagajGO 制服的工作人员出示订单号。",
+    stSearching:"等待确认…",
+    stFound:(n)=>`为您服务的工作人员：${n}`,
+    stFoundD:"工作人员将在您的车厢门口等候，请向其出示订单号。",
+    stFoundDep:"工作人员将在车站前广场（城市一侧）等候，请向其出示订单号。",
+    stPaused:"订单尚未确认，请稍后再查看状态。",
+    stWait:"订单确认后，为您服务的工作人员姓名将显示在此处。",
+    stCheck:"查看状态",
+    again:"提交新订单",
+    lDir:"服务", lTrain:"车次", lCar:"车厢", lWhen:"日期和时间", lBags:"行李件数", lSum:"费用",
     calc:(n)=> n>1 ? `20 000 + 10 000 × ${n-1}` : "",
-    wa:"您好！我想预约 BagajGO 行李搬运。",
-    footer:"BagajGO Samarkand，撒马尔罕火车站",
+    wa:"您好！我想预约 BagajGO 行李搬运服务。",
+    footer:"BagajGO Samarkand — 行李搬运服务，撒马尔罕火车站",
     cur:"苏姆"
   }
 };
@@ -590,6 +593,7 @@ function applyLang(l){
   $("#carriage").placeholder = T[l].eg + " 5";
   if ($("#formError").classList.contains("show") && document.querySelector(".field.invalid")) $("#formError").textContent = T[l].fixErr;
   if (CONFIG.wechat){ const w=$("#wechatLine"); w.hidden=false; w.textContent = T[l].wechat + ": " + CONFIG.wechat; }
+  buildDates(l);
   updateLinks(); updateDir(); updatePrice(); refreshErrors();
   if (current && $("#doneView").classList.contains("show")){
     const st = $("#statusBox").dataset.state;
@@ -627,6 +631,31 @@ function samarkandParts(){
   const o = {}; f.formatToParts(new Date()).forEach(p=>o[p.type]=p.value); return o;
 }
 function today(){ const p=samarkandParts(); return `${p.year}-${p.month}-${p.day}`; }
+
+/* Список дат на 30 дней вперёд, подписи на языке страницы */
+const DAY_WORDS = {uz:["Bugun","Ertaga"], ru:["Сегодня","Завтра"], en:["Today","Tomorrow"], zh:["今天","明天"]};
+const UZ_MONTHS = ["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentabr","oktabr","noyabr","dekabr"];
+const UZ_DAYS = ["yakshanba","dushanba","seshanba","chorshanba","payshanba","juma","shanba"];
+function dateLabel(dt, l){
+  if (l === "uz") return `${dt.getUTCDate()}-${UZ_MONTHS[dt.getUTCMonth()]}, ${UZ_DAYS[dt.getUTCDay()]}`;
+  const loc = {ru:"ru-RU", en:"en-GB", zh:"zh-CN"}[l] || "en-GB";
+  try{ return new Intl.DateTimeFormat(loc,{timeZone:"UTC",weekday:"short",day:"numeric",month:"long"}).format(dt); }
+  catch(e){ return dt.toISOString().slice(0,10); }
+}
+function buildDates(l){
+  const sel = $("#date"), keep = sel.value;
+  const [y,m,d] = today().split("-").map(Number);
+  sel.innerHTML = "";
+  for (let i=0; i<31; i++){
+    const dt = new Date(Date.UTC(y, m-1, d+i));
+    const iso = dt.toISOString().slice(0,10);
+    const o = document.createElement("option");
+    o.value = iso;
+    o.textContent = (i<2 ? DAY_WORDS[l][i] + " · " : "") + dateLabel(dt, l);
+    sel.append(o);
+  }
+  if (keep && [...sel.options].some(o=>o.value===keep)) sel.value = keep;
+}
 /* Полный номер с датой (уникален весь год) хранится в таблице; короткий показывают клиенту и носильщику */
 function orderId(){ const p=samarkandParts(); return `${p.day}${p.month}-${p.hour}${p.minute}-${p.second}`; }
 function shortId(full){ const x=String(full).split("-"); return x.length===3 ? `${x[1]}-${x[2]}` : String(full); }
@@ -822,13 +851,11 @@ $("#checkBtn").addEventListener("click", async ()=>{
 });
 $("#againBtn").addEventListener("click", ()=>{
   stopPolling(); current = null; porter = ""; clearLast();
-  form.reset(); bags=1; $("#date").value = today();
+  form.reset(); bags=1; buildDates(lang);
   $("#doneView").classList.remove("show"); $("#orderView").style.display="";
   updateDir(); updatePrice(); window.scrollTo({top:0});
 });
 
-$("#date").value = today();
-$("#date").min = today();
 applyLang(detectLang());
 
 /* Если турист закрыл страницу и открыл снова, показываем его заявку и статус */
