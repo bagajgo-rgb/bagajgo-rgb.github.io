@@ -40,7 +40,10 @@
   }
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;touch-action:manipulation}
+/* Двойное нажатие не приближает страницу; щипок двумя пальцами для увеличения остаётся */
+button,a,label,select,input,textarea{touch-action:manipulation}
+.bags button,.bags output,.langs button,.btn{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 body{
   margin:0;
   background:var(--stone);
@@ -67,6 +70,7 @@ header.top{
 
 .langs{display:flex;gap:4px;flex-wrap:nowrap;justify-content:flex-end}
 .langs button{white-space:nowrap}
+@media (max-width:349px){.brand div{display:none}.bar{flex-wrap:wrap;gap:8px}.btn{flex:1 1 100%;margin-left:0;padding:12px 10px;font-size:16px}.total{display:flex;align-items:baseline;gap:8px}.total b{font-size:18px}.langs{gap:3px}.langs button{min-width:40px}}
 @media (max-width:420px){.langs button{padding:6px 7px;font-size:13px}.brand b{font-size:19px}.brand img{width:40px;height:40px}}
 .langs button{
   font:inherit;font-size:14px;font-weight:600;
@@ -158,7 +162,7 @@ form{margin:18px 0 0}
 .total b{font-size:22px;font-weight:800;white-space:nowrap}
 .total i{display:block;font-style:normal;font-size:13px;color:var(--muted)}
 .btn{
-  margin-left:auto;font:inherit;font-weight:750;font-size:17px;
+  margin-left:auto;min-width:0;flex-shrink:1;text-align:center;font:inherit;font-weight:750;font-size:17px;
   background:var(--brand);color:var(--brand-ink);border:0;border-radius:14px;
   padding:14px 18px;min-height:52px;cursor:pointer;
 }
@@ -212,6 +216,33 @@ form{margin:18px 0 0}
   .status.searching .dot{animation:pulse 1.4s ease-in-out infinite}
   @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
 }
+.pphoto{flex:none;width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #fff;background:#fff}
+.status.has-photo .dot{display:none}
+.call{display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:#fff;color:var(--ok-line);font-weight:800;font-size:16px;text-decoration:none;border-radius:999px;padding:9px 16px 9px 12px;min-height:44px}
+.call svg{width:20px;height:20px;fill:currentColor}
+.call span{white-space:nowrap}
+.status > div{min-width:0}
+@media (max-width:380px){.pphoto{width:52px;height:52px}.call{padding:8px 12px 8px 10px;font-size:15px;gap:6px}}
+.rate{margin:18px 0 6px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-panel);padding:16px 16px 18px}
+.rate h3{margin:0 0 10px;font-size:18px;font-weight:750}
+.stars{display:flex;gap:6px}
+.star{width:50px;height:50px;padding:5px;border:0;background:none;cursor:pointer;border-radius:12px}
+.star svg{display:block;width:100%;height:100%}
+.star path{fill:transparent;stroke:var(--brand-deep);stroke-width:1.6;stroke-linejoin:round;transition:fill .15s}
+.star.on path{fill:var(--brand)}
+.rate.locked .star{cursor:default}
+.rate-thanks{margin:10px 0 0;font-weight:650;color:var(--ok-line)}
+.rate-err{margin:10px 0 0;font-weight:650;color:var(--danger)}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(2,16,32,.55);display:flex;align-items:flex-end;justify-content:center}
+.modal[hidden]{display:none}
+.sheet{background:var(--paper);color:var(--ink);width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:20px 16px calc(16px + env(safe-area-inset-bottom))}
+.sheet h3{margin:0 0 6px;font-size:20px;font-weight:800}
+.sheet p{margin:0 0 12px;color:var(--muted);font-size:15px}
+.sheet textarea{width:100%;min-height:110px;font:inherit;font-size:17px;color:var(--ink);background:var(--stone);border:1.5px solid var(--line);border-radius:var(--radius-field);padding:12px;resize:vertical}
+.sheet textarea:focus{outline:none;border-color:var(--brand-deep);background:var(--paper)}
+.sheet .btn{width:100%;margin:12px 0 0}
+.sheet .link-btn{display:block;width:100%;text-align:center;margin-top:6px}
+@media (min-width:600px){.modal{align-items:center}.sheet{border-radius:20px}}
 .link-btn{font:inherit;font-weight:700;color:var(--ink);background:none;border:0;padding:8px 0;cursor:pointer;text-decoration:underline}
 
 footer{padding:24px 0 40px;font-size:13px;color:var(--muted)}
@@ -290,12 +321,12 @@ footer{padding:24px 0 40px;font-size:13px;color:var(--muted)}
           <div class="row">
             <div class="field" data-req>
               <label for="train" data-i="train"></label>
-              <input id="train" name="train" inputmode="text" autocomplete="off" >
+              <input id="train" name="train" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off">
               <span class="err" data-i="req"></span>
             </div>
             <div class="field" id="carriageField" data-req>
               <label for="carriage" data-i="carriage"></label>
-              <input id="carriage" name="carriage" inputmode="numeric" autocomplete="off" >
+              <input id="carriage" name="carriage" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off">
               <span class="err" data-i="req"></span>
             </div>
           </div>
@@ -378,10 +409,11 @@ footer{padding:24px 0 40px;font-size:13px;color:var(--muted)}
       <h2 data-i="doneTitle"></h2>
       <p id="doneText"></p>
       <div class="status" id="statusBox" hidden>
-        <span class="dot" aria-hidden="true"></span>
+        <span class="dot" aria-hidden="true"></span><img class="pphoto" id="porterPhoto" alt="" hidden>
         <div>
           <b id="statusTitle"></b>
           <p id="statusText"></p>
+          <a class="call" id="porterCall" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span id="callText"></span></a>
           <button class="link-btn" type="button" id="checkBtn" hidden></button>
         </div>
       </div>
@@ -390,9 +422,25 @@ footer{padding:24px 0 40px;font-size:13px;color:var(--muted)}
         <div class="num" id="doneNum"></div>
         <dl id="doneList"></dl>
       </div>
+      <section class="rate" id="rateBox" hidden>
+        <h3 data-i="rateTitle"></h3>
+        <div class="stars" role="group" id="stars"><button type="button" class="star" data-v="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.35L12 17.36l-5.7 3 1.09-6.35-4.62-4.5 6.38-.93z"/></svg></button><button type="button" class="star" data-v="2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.35L12 17.36l-5.7 3 1.09-6.35-4.62-4.5 6.38-.93z"/></svg></button><button type="button" class="star" data-v="3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.35L12 17.36l-5.7 3 1.09-6.35-4.62-4.5 6.38-.93z"/></svg></button><button type="button" class="star" data-v="4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.35L12 17.36l-5.7 3 1.09-6.35-4.62-4.5 6.38-.93z"/></svg></button><button type="button" class="star" data-v="5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.35L12 17.36l-5.7 3 1.09-6.35-4.62-4.5 6.38-.93z"/></svg></button></div>
+        <p class="rate-thanks" id="rateThanks" data-i="rateThanks" hidden></p>
+        <p class="rate-err" id="rateErr" data-i="rateErr" hidden></p>
+      </section>
       <button class="link-btn" type="button" id="againBtn" data-i="again"></button>
     </section>
   </main>
+
+  <div class="modal" id="complainModal" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cTitle">
+      <h3 id="cTitle" data-i="cTitle"></h3>
+      <p data-i="cText"></p>
+      <textarea id="complaint" maxlength="800"></textarea>
+      <button class="btn" type="button" id="cSend" data-i="cSend"></button>
+      <button class="link-btn" type="button" id="cSkip" data-i="cSkip"></button>
+    </div>
+  </div>
 
   <footer data-i="footer"></footer>
 </div>
@@ -404,6 +452,7 @@ const CONFIG = {
   telegramBot: "sam_porters_bot",
   whatsapp: "998906014760",    // номер WhatsApp только цифрами
   statusUrl: "https://hook.us2.make.com/fc2tyvhm976ss57wpxo5rvujenp9idm1",             // адрес второго вебхука Make для статуса заявки (шаг 8б)
+  rateUrl: "https://hook.us2.make.com/e8tg7v141ptc5ajx29z2xi5hjtwte57w",                 // адрес вебхука Make для оценок и жалоб (сценарий «Оценки»)
   wechat: "",                  // WeChat ID, если есть; пусто — строка не показывается
   priceFirst: 20000,           // первая сумка, сум
   priceNext: 10000,            // каждая следующая, сум
@@ -414,6 +463,14 @@ const CONFIG = {
 
 const T = {
   uz:{
+    call:"Qo'ng'iroq qilish",
+    rateTitle:"Xizmatni baholang",
+    rateThanks:"Bahoingiz uchun rahmat!",
+    rateErr:"Bahoni yuborib bo'lmadi. Iltimos, qayta urinib ko'ring.",
+    cTitle:"Nima yoqmadi?",
+    cText:"Iltimos, kamchilikni qisqacha yozing. Murojaatingiz rahbariyatga yetkaziladi.",
+    cSend:"Shikoyatni yuborish",
+    cSkip:"Izohsiz yuborish",
     eg:"Masalan:", fixErr:"Qizil bilan belgilangan majburiy maydonlarni to'ldiring",
     h1:"Samarqand temir yo'l vokzalida bagaj xizmati",
     lead:"Bagaj platformadan vokzal chiqishigacha hamda kirishdan vagongacha olib boriladi. To'lov joyida amalga oshiriladi.",
@@ -449,6 +506,14 @@ const T = {
     cur:"so'm"
   },
   ru:{
+    call:"Позвонить",
+    rateTitle:"Оцените обслуживание",
+    rateThanks:"Спасибо за вашу оценку!",
+    rateErr:"Не удалось отправить оценку. Пожалуйста, попробуйте ещё раз.",
+    cTitle:"Что вам не понравилось?",
+    cText:"Пожалуйста, кратко опишите проблему. Ваше обращение будет передано руководству.",
+    cSend:"Отправить жалобу",
+    cSkip:"Отправить без комментария",
     eg:"Например:", fixErr:"Заполните обязательные поля, отмеченные красным",
     h1:"Услуги носильщика на железнодорожном вокзале Самарканда",
     lead:"Доставка багажа с платформы до выхода из вокзала и от входа до вагона. Оплата производится на месте.",
@@ -484,6 +549,14 @@ const T = {
     cur:"сум"
   },
   en:{
+    call:"Call",
+    rateTitle:"Rate the service",
+    rateThanks:"Thank you for your rating!",
+    rateErr:"Your rating could not be sent. Please try again.",
+    cTitle:"What went wrong?",
+    cText:"Please briefly describe the problem. Your feedback will be passed to management.",
+    cSend:"Send feedback",
+    cSkip:"Send without comment",
     eg:"e.g.", fixErr:"Please complete the required fields marked in red",
     h1:"Porter service at Samarkand railway station",
     lead:"Luggage assistance from the platform to the station exit and from the entrance to your carriage. Payment is made on site.",
@@ -519,6 +592,14 @@ const T = {
     cur:"UZS"
   },
   zh:{
+    call:"拨打电话",
+    rateTitle:"请为服务评分",
+    rateThanks:"感谢您的评价！",
+    rateErr:"评分提交失败，请重试。",
+    cTitle:"哪里让您不满意？",
+    cText:"请简要描述问题，您的反馈将转交管理层。",
+    cSend:"提交反馈",
+    cSkip:"不填写直接提交",
     eg:"例如：", fixErr:"请填写红色标记的必填项",
     h1:"撒马尔罕火车站行李搬运服务",
     lead:"提供从站台至车站出口、从车站入口至车厢的行李搬运服务。费用现场支付。",
@@ -714,22 +795,95 @@ let porter = "";         // имя носильщика, когда он при�
 let polls = 0, pollTimer = null;
 const POLL_EVERY = 30000, POLL_MAX = 20;   // проверка раз в 30 секунд, до 10 минут
 
-function saveLast(){ if(current) store("bagajgo_last", JSON.stringify({d:current, porter, ts:Date.now()})); }
+let rating = 0;          // оценка клиента (0 = ещё не оценил)
+let porterPhone = "", porterPhoto = "";   // телефон и фото сотрудника из листа Xodimlar
+function saveLast(){ if(current) store("bagajgo_last", JSON.stringify({d:current, porter, porterPhone, porterPhoto, rating, ts:Date.now()})); }
 function clearLast(){ try{ localStorage.removeItem("bagajgo_last"); }catch(e){} }
 
 function renderStatus(state){
   const t = T[lang], box = $("#statusBox"), btn = $("#checkBtn");
   if (!current){ box.hidden = true; return; }
   box.hidden = false;
-  box.className = "status " + state;
+  box.className = "status " + state + (state === "found" && porterPhoto ? " has-photo" : "");
   btn.hidden = state !== "paused";
   btn.textContent = t.stCheck;
+  const img = $("#porterPhoto"), call = $("#porterCall");
+  const showPhoto = state === "found" && !!porterPhoto, showCall = state === "found" && !!porterPhone;
+  if (showPhoto && img.getAttribute("src") !== porterPhoto){ img.onerror = ()=>{ img.hidden = true; box.classList.remove("has-photo"); }; img.src = porterPhoto; }
+  img.hidden = !showPhoto; img.alt = porter;
+  call.hidden = !showCall;
+  if (showCall){ call.href = "tel:" + porterPhone.replace(/[^\d+]/g,""); $("#callText").textContent = porterPhone; call.setAttribute("aria-label", t.call + " " + porterPhone); call.title = t.call; }
   if (state === "found"){ $("#statusTitle").textContent = t.stFound(porter); $("#statusText").textContent = current.direction==="arrive" ? t.stFoundD : t.stFoundDep; }
   else if (state === "searching"){ $("#statusTitle").textContent = t.stSearching; $("#statusText").textContent = t.stWait; }
   else { $("#statusTitle").textContent = t.stSearching; $("#statusText").textContent = t.stPaused; }
   box.dataset.state = state;
+  showRate(state === "found");
 }
 
+/* ---------- Оценка и жалоба ---------- */
+function paintStars(n){ document.querySelectorAll(".star").forEach(b=>{ const v=+b.dataset.v; b.classList.toggle("on", v<=n); b.setAttribute("aria-label", v+"/5"); b.setAttribute("aria-pressed", v<=n); }); }
+function showRate(on){
+  const box = $("#rateBox");
+  box.hidden = !on || !current;
+  if (box.hidden) return;
+  paintStars(rating);
+  box.classList.toggle("locked", rating > 0);
+  $("#rateThanks").hidden = rating === 0;
+}
+function rateTextUz(n, text){
+  const d = current;
+  const lines = [
+    n <= 3 ? `⚠️ SHIKOYAT · Buyurtma #${shortId(d.order_id)}` : `⭐ Baho · Buyurtma #${shortId(d.order_id)}`,
+    `Baho: ${"★".repeat(n)}${"☆".repeat(5-n)} (${n}/5)`,
+    `Xodim: ${porter || "—"}`,
+    `Mijoz: ${d.name || "—"}, ${d.phone || "—"}`,
+    `Poyezd: ${d.train}, ${niceDate(d.date)}`
+  ];
+  if (n <= 3) lines.push(`Shikoyat: ${text || "matn yozilmagan"}`);
+  return lines.join("\n");
+}
+async function sendRating(n, text){
+  $("#rateErr").hidden = true;
+  const body = new URLSearchParams({
+    type: "rating", order_id: current.order_id, rating: String(n), complaint: text || "",
+    porter: porter || "", lang, notify_group: n <= 3 ? "1" : "0",
+    group_text_uz: rateTextUz(n, text), created_at: new Date().toISOString()
+  });
+  try{
+    if (CONFIG.rateUrl) await fetch(CONFIG.rateUrl, {method:"POST", mode:"no-cors", body});
+    else console.log("BagajGO test rating", Object.fromEntries(body));
+    rating = n; saveLast(); showRate(true);
+  }catch(e){
+    paintStars(0); $("#rateErr").hidden = false;
+  }
+}
+let pendingStars = 0;
+document.querySelectorAll(".star").forEach(b=>b.addEventListener("click", ()=>{
+  if (rating > 0) return;                     // оценку ставят один раз
+  const n = +b.dataset.v; paintStars(n);
+  if (n >= 4){ sendRating(n, ""); return; }
+  pendingStars = n; $("#complaint").value = "";
+  $("#complainModal").hidden = false; setTimeout(()=>$("#complaint").focus(), 50);
+}));
+function closeModal(){ $("#complainModal").hidden = true; }
+$("#cSend").addEventListener("click", ()=>{ closeModal(); sendRating(pendingStars, $("#complaint").value.trim()); });
+$("#cSkip").addEventListener("click", ()=>{ closeModal(); sendRating(pendingStars, ""); });
+$("#complainModal").addEventListener("click", e=>{ if (e.target.id === "complainModal"){ closeModal(); sendRating(pendingStars, $("#complaint").value.trim()); } });
+
+function cleanPhone(v){
+  v = (typeof v === "string" || typeof v === "number") ? String(v).replace(/[^\d+ ()-]/g,"").replace(/\s+/g," ").trim() : "";
+  let d = v.replace(/\D/g,"");
+  if (d.length === 9) d = "998" + d;                       // 901234567 → 998901234567
+  if (d.length === 12 && d.startsWith("998"))              // → +998 90 123 45 67
+    return "+998 " + d.slice(3,5) + " " + d.slice(5,8) + " " + d.slice(8,10) + " " + d.slice(10);
+  return d.length >= 7 ? v : "";
+}
+function cleanPhoto(v){
+  v = typeof v === "string" ? v.trim() : "";
+  if (/^https:\/\/[^\s"'<>]+$/i.test(v)) return v;          // полная ссылка https
+  if (/^[\w\-./]+\.(jpe?g|png|webp)$/i.test(v) && !v.startsWith("/")) return v;   // файл рядом с сайтом, например xodimlar/jasur.jpg
+  return "";
+}
 async function checkStatus(){
   if (!current || !CONFIG.statusUrl) return false;
   try{
@@ -737,7 +891,12 @@ async function checkStatus(){
     const txt = await r.text();
     let data = null; try{ data = JSON.parse(txt); }catch(e){}
     const name = data && typeof data.porter === "string" ? data.porter.trim() : "";
-    if (name){ porter = name; saveLast(); renderStatus("found"); return true; }
+    if (name){
+      porter = name;
+      porterPhone = cleanPhone(data.phone);
+      porterPhoto = cleanPhoto(data.photo);
+      saveLast(); renderStatus("found"); return true;
+    }
   }catch(e){ /* нет связи: просто попробуем позже */ }
   return false;
 }
@@ -828,7 +987,7 @@ async function sendOrder(){
     Object.entries(d).forEach(([k,v])=>body.append(k, String(v)));
     // Простой запрос без предварительной проверки CORS: Make его принимает
     await fetch(CONFIG.webhookUrl, { method:"POST", mode:"no-cors", body });
-    porter = "";
+    porter = ""; porterPhone = ""; porterPhoto = ""; rating = 0;
     showDone(d,false);
   }catch(err){
     const fe = $("#formError"); fe.textContent = T[lang].netErr; fe.classList.add("show");
@@ -850,10 +1009,16 @@ $("#checkBtn").addEventListener("click", async ()=>{
   if (!(await checkStatus())) startPolling();
 });
 $("#againBtn").addEventListener("click", ()=>{
-  stopPolling(); current = null; porter = ""; clearLast();
+  stopPolling(); current = null; porter = ""; porterPhone = ""; porterPhoto = ""; rating = 0; clearLast();
   form.reset(); bags=1; buildDates(lang);
   $("#doneView").classList.remove("show"); $("#orderView").style.display="";
   updateDir(); updatePrice(); window.scrollTo({top:0});
+});
+
+/* Только цифры: поезд до 3, вагон до 2 */
+[["#train",3],["#carriage",2]].forEach(([sel,max])=>{
+  const el=$(sel);
+  el.addEventListener("input", ()=>{ const v=el.value.replace(/\D/g,"").slice(0,max); if (v!==el.value) el.value=v; });
 });
 
 applyLang(detectLang());
@@ -864,6 +1029,8 @@ applyLang(detectLang());
   try{ saved = JSON.parse(store("bagajgo_last") || "null"); }catch(e){}
   if (!saved || !saved.d || Date.now() - saved.ts > 24*3600*1000) return;
   porter = saved.porter || "";
+  rating = saved.rating || 0;
+  porterPhone = saved.porterPhone || ""; porterPhoto = saved.porterPhoto || "";
   showDone(saved.d, false);
 })();
 </script>
